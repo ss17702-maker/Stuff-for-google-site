@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image Carousel</title>
+
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#fff;
+}
+
+.swiper{
+    width:100%;
+    max-width:900px;
+    height:350px;
+}
+
+.swiper-slide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.swiper-slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.swiper-slide img:hover{
+    transform:scale(1.03);
+}
+
+.swiper-button-next,
+.swiper-button-prev{
+    color:#ffffff;
+}
+
+.swiper-pagination-bullet-active{
+    background:#ffffff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="swiper">
+
+  <div class="swiper-wrapper">
+
+    <div class="swiper-slide">
+      <a href="https://www.google.com" target="_blank">
+        <img src="https://picsum.photos/id/1018/800/350" alt="Google">
+      </a>
+    </div>
+
+    <div class="swiper-slide">
+      <a href="https://www.wikipedia.org" target="_blank">
+        <img src="https://picsum.photos/id/1025/800/350" alt="Wikipedia">
+      </a>
+    </div>
+
+    <div class="swiper-slide">
+      <a href="https://www.github.com" target="_blank">
+        <img src="https://picsum.photos/id/1035/800/350" alt="GitHub">
+      </a>
+    </div>
+
+    <div class="swiper-slide">
+      <a href="https://openai.com" target="_blank">
+        <img src="https://picsum.photos/id/1043/800/350" alt="OpenAI">
+      </a>
+    </div>
+
+  </div>
+
+  <div class="swiper-pagination"></div>
+
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+const swiper = new Swiper('.swiper', {
+    loop:true,
+    autoplay:{
+        delay:3000,
+        disableOnInteraction:false
+    },
+    pagination:{
+        el:'.swiper-pagination',
+        clickable:true
+    },
+    navigation:{
+        nextEl:'.swiper-button-next',
+        prevEl:'.swiper-button-prev'
+    }
+});
+</script>
+
+</body>
+</html>
